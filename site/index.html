@@ -58,7 +58,8 @@ dl{margin:16px 0 20px}dl div{display:flex;justify-content:space-between;gap:16px
 .docs{list-style:none;padding:0;margin:0}.docs li{padding:16px 0;border-bottom:1px solid #ffffff55}.docs li:first-child{padding-top:0}.docs b{display:block;font:500 20px Lexend,sans-serif}
 details{border-bottom:1px solid var(--linha)}summary{cursor:pointer;padding:16px 0;min-height:44px;font:500 18px Lexend,sans-serif}details p{padding:0 0 18px;max-width:42em}
 .fim{background:var(--fundo);color:#fff}.fim .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
-footer{background:var(--fundo);color:#fff;padding:0 max(5vw,16px) 32px;font-size:15px}footer .in{border-top:1px solid #ffffff44;padding-top:20px}
+footer{background:var(--fundo);color:#fff;padding:0 max(5vw,16px) 96px;font-size:15px}footer .in{border-top:1px solid #ffffff44;padding-top:20px}
+.flutua{position:fixed;z-index:9;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 6px 18px #0216308c;transition:transform .15s}.flutua:hover{transform:scale(1.07)}
 [hidden]{display:none!important}
 @media(max-width:940px){.passos{grid-template-columns:repeat(2,minmax(0,1fr))}.duas{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.campos .meia{grid-column:1/-1}.passos{grid-template-columns:minmax(0,1fr)}}
@@ -87,6 +88,7 @@ footer{background:var(--fundo);color:#fff;padding:0 max(5vw,16px) 32px;font-size
 <section class="band fim"><div class="in"><h2>Seu imóvel está pronto para mudar de dono?</h2><a class="btn" href="#form">Cadastrar meu imóvel</a></div></section>
 </main>
 <footer><div class="in" id="rodape"></div></footer>
+<a class="flutua" id="flutua" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.49-8.41z"/></svg></a>
 <script>
 {
 // ====== CONFIGURE AQUI ======
@@ -118,7 +120,7 @@ const ETAPAS = [
 /*/Q*/
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let v={}, n=0;
-// Pixel da Meta: PageView ao abrir, CadastroRevisado na revisão, Lead ao tocar em enviar, Contact no WhatsApp do rodapé.
+// Pixel da Meta: PageView ao abrir, CadastroRevisado na revisão, Lead ao tocar em enviar, Contact no WhatsApp do rodapé ou no botão flutuante.
 // Nenhuma resposta do formulário é enviada à Meta.
 const temPixel=/^\d{10,20}$/.test(CONFIG.pixel);
 if(temPixel){
@@ -132,6 +134,8 @@ let revisou=false, enviou=false;
 $('rodape').textContent=CONFIG.marca+(CONFIG.creci?' · CRECI-SP '+CONFIG.creci:'')+' · Itanhaém, SP · ';
 const w=document.createElement('a');w.href='https://wa.me/'+CONFIG.whatsapp;w.textContent='WhatsApp '+CONFIG.whatsapp.replace(/^55(\d\d)(\d{5})(\d{4})$/,'($1) $2-$3');w.target='_blank';w.rel='noopener';$('rodape').append(w);
 w.onclick=()=>evento('Contact');
+$('flutua').href=w.href+'?text='+encodeURIComponent('Olá! Quero vender meu imóvel em Itanhaém e gostaria de tirar uma dúvida.');
+$('flutua').onclick=()=>evento('Contact');
 if(temPixel){const a=document.createElement('p');a.textContent='Esta página usa o Pixel da Meta para medir o resultado dos anúncios. As respostas do formulário não são enviadas à Meta.';a.style.marginTop='8px';$('rodape').append(a)}
 const vis=e=>e.q.filter(q=>!q.se||q.se(v));
 const campo=q=>{
